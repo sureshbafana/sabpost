@@ -1039,3 +1039,9 @@ table.stack td b { font-weight: 600; }
 .dlg p { color: var(--muted); }
 .dlg .btns { margin-top: 6px; }
 :root[data-theme="light"] .dlg { border: 1.5px solid #111114; box-shadow: 8px 8px 0 #111114; }
+/* v6: extension install steps in the dialog */
+.dlg__p { display: grid; gap: 10px; color: var(--muted); }
+.dlg__p p { margin: 0; }
+.dlg__p b { color: var(--ink); }
+.dlg__steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2); }
+.dlg__steps li::marker { font-weight: 800; color: var(--ink); }

@@ -357,7 +357,14 @@
       const b = e.target.closest("[data-dl]");
       if (!b) return;
       const [t, page, go] = D[b.dataset.dl] || D.win;
-      $("#dl-t").textContent = t;
+      const p = $("#dl-p");
+      if (!p.dataset.soon) p.dataset.soon = p.innerHTML;
+      if (b.dataset.dl === "ext") {
+        p.innerHTML = '<p><b>Your download has started.</b> Now add it to Chrome:</p><ol class="dlg__steps"><li>Open the zip file and click <b>Extract all</b>.</li><li>In a new tab, go to <b>chrome://extensions</b> and turn on <b>Developer mode</b> (top right).</li><li>Click <b>Load unpacked</b> and pick the <b>sabpost-chrome-extension</b> folder.</li><li>Pin SabPost from the puzzle icon, open a page with your video, and click it.</li></ol>';
+      } else {
+        p.innerHTML = p.dataset.soon;
+      }
+      $("#dl-t").textContent = b.dataset.dl === "ext" ? "Almost there" : t;
       $("#dl-i").innerHTML = b.querySelector("svg") ? b.querySelector("svg").outerHTML : "";
       const link = $("#dl-go");
       if (page === here) { link.href = "#how"; link.firstChild.textContent = "How to start "; }
