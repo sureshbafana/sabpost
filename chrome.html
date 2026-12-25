@@ -46,7 +46,7 @@
   <a class="btn btn--ink" href="apps.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Get SabPost</a>
 </nav>
 <main id="main">
-<section class="aphero"><div class="wrap"><div class="aphero__txt"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7h-6v-2.5a1.5 1.5 0 0 0-3 0V20H4v-7h2.5a1.5 1.5 0 0 0 0-3H4V4z"/></svg> Chrome extension</span><h1 class="rv d1">Found it in the browser? Send it.</h1><p class="lead rv d2">Made your video in a browser tool? Click the SabPost button, or right-click the video, and it lands in your Windows app ready to post.</p><div class="btns rv d3"><a class="btn btn--ink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7h-6v-2.5a1.5 1.5 0 0 0-3 0V20H4v-7h2.5a1.5 1.5 0 0 0 0-3H4V4z"/></svg> Add to Chrome</a><a class="btn" href="#how">How to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="aphero__req rv d3">Chrome or Edge · works with the SabPost Windows app</p></div><div class="aphero__mock rv d2">
+<section class="aphero"><div class="wrap"><div class="aphero__txt"><span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7h-6v-2.5a1.5 1.5 0 0 0-3 0V20H4v-7h2.5a1.5 1.5 0 0 0 0-3H4V4z"/></svg> Chrome extension</span><h1 class="rv d1">Found it in the browser? Send it.</h1><p class="lead rv d2">Made your video in a browser tool? Click the SabPost button, or right-click the video, and it lands in your Windows app ready to post.</p><div class="btns rv d3"><button type="button" class="btn btn--ink" data-dl="ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7h-6v-2.5a1.5 1.5 0 0 0-3 0V20H4v-7h2.5a1.5 1.5 0 0 0 0-3H4V4z"/></svg> Add to Chrome</button><a class="btn" href="#how">How to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="aphero__req rv d3">Chrome or Edge · works with the SabPost Windows app</p></div><div class="aphero__mock rv d2">
 <div class="ex" data-app>
   <div class="ex__chrome">
     <div class="ex__tabs"><span class="ex__tab"><i class="ex__fav"></i>Video project · Editor<b>×</b></span><span class="ex__tab ex__tab--off"><i class="ex__fav ex__fav--2"></i>Inbox<b>×</b></span><span class="ex__plus">+</span></div>
@@ -122,6 +122,14 @@
     </div>
   </div>
 </footer>
+<dialog class="dlg" id="dl-dlg" aria-labelledby="dl-t">
+  <div class="dlg__in">
+    <span class="dlg__i" id="dl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+    <h2 id="dl-t">SabPost for Windows</h2>
+    <p id="dl-p">The app is in its final stage and is not released yet. This button will start the download as soon as it is out.</p>
+    <div class="btns"><a class="btn btn--ink" id="dl-go" href="windows.html">See what it can do <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn" data-dlg-close>Close</button></div>
+  </div>
+</dialog>
 <script src="main.js"></script>
 
 </body>

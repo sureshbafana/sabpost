@@ -344,6 +344,31 @@
     });
   }
 
+  /* ---------- Download buttons (apps not released yet) ---------- */
+  const dlg = $("#dl-dlg");
+  if (dlg) {
+    const D = {
+      win: ["SabPost for Windows", "windows.html", "See what it can do"],
+      and: ["SabPost for Android", "android.html", "See what it can do"],
+      ext: ["SabPost for Chrome", "chrome.html", "See what it can do"],
+    };
+    const here = location.pathname.split("/").pop() || "index.html";
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-dl]");
+      if (!b) return;
+      const [t, page, go] = D[b.dataset.dl] || D.win;
+      $("#dl-t").textContent = t;
+      $("#dl-i").innerHTML = b.querySelector("svg") ? b.querySelector("svg").outerHTML : "";
+      const link = $("#dl-go");
+      if (page === here) { link.href = "#how"; link.firstChild.textContent = "How to start "; }
+      else { link.href = page; link.firstChild.textContent = go + " "; }
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    dlg.addEventListener("click", e => {
+      if (e.target === dlg || e.target.closest("[data-dlg-close]") || e.target.closest("#dl-go")) dlg.close ? dlg.close() : dlg.removeAttribute("open");
+    });
+  }
+
   /* Year */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 }

@@ -1023,3 +1023,19 @@ table.stack td b { font-weight: 600; }
 .foot .foot__brand .btn:hover { color: #111; }
 .foot__tag { margin-top: 14px; }
 .aphero { overflow-x: clip; } @media (max-width: 600px) { .glow { width: 260px; height: 260px; } }
+
+/* ===== v5: working app links + download dialog ===== */
+.hero__meta a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; margin: -6px -4px; border-radius: 10px; color: var(--ink-2); font-weight: 500; transition: background .25s, color .25s; }
+.hero__meta a:hover { background: var(--card); color: var(--blue); }
+.hero__meta a svg { width: 16px; height: 16px; }
+:root[data-theme="light"] .hero__meta a:hover { box-shadow: 0 0 0 1.5px #111114; }
+.dlg { border: 0; padding: 0; border-radius: 26px; background: var(--card); color: var(--ink); max-width: 460px; width: calc(100% - 32px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
+.dlg::backdrop { background: rgba(10,10,14,.55); backdrop-filter: blur(4px); }
+.dlg[open] { animation: popOpen .3s var(--ease); }
+.dlg__in { padding: 32px; display: grid; gap: 14px; justify-items: start; }
+.dlg__i { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--lime); color: #111; }
+.dlg__i svg { width: 28px; height: 28px; }
+.dlg h2 { font-size: 28px; }
+.dlg p { color: var(--muted); }
+.dlg .btns { margin-top: 6px; }
+:root[data-theme="light"] .dlg { border: 1.5px solid #111114; box-shadow: 8px 8px 0 #111114; }
