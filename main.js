@@ -111,7 +111,7 @@
       const tick = (now) => {
         const p = Math.max(0, Math.min(1, (now - t0) / dur));
         bar.style.width = (p * 100).toFixed(1) + "%";
-        st.textContent = p <= 0 ? "Waiting" : p < 1 ? "Uploading " + Math.round(p * 100) + "%" : (label ? label(r.dataset.row) : "Posted ✓");
+        st.textContent = p <= 0 ? "Waiting" : p < 1 ? "Preparing " + Math.round(p * 100) + "%" : (label ? label(r.dataset.row) : "Posted ✓");
         if (p < 1) requestAnimationFrame(tick);
         else { r.classList.add("done"); r.classList.remove("busy"); if (--left === 0) { btn.disabled = false; if (after) after(); } }
       };
@@ -222,7 +222,7 @@
     };
     cap.addEventListener("input", update); update();
     const btn = $("[data-go-post]", demo);
-    btn.addEventListener("click", () => runPost(demo, btn, k => k === "yt" && vis.value !== "Public" ? vis.value + " ✓" : "Posted ✓"));
+    btn.addEventListener("click", () => runPost(demo, btn, k => k === "yt" && vis.value !== "Public" ? "Ready · " + vis.value : "Ready ✓"));
     $("[data-reset]", demo).addEventListener("click", () => {
       $$("[data-row]", demo).forEach(r => { r.classList.remove("done", "off"); $(".t i", r).style.width = "0"; $(".s", r).textContent = "Ready"; });
       $$("[data-pf]", demo).forEach(x => x.setAttribute("aria-pressed", "true"));
@@ -375,6 +375,41 @@
       if (e.target === dlg || e.target.closest("[data-dlg-close]") || e.target.closest("#dl-go")) dlg.close ? dlg.close() : dlg.removeAttribute("open");
     });
   }
+
+  /* ---------- Install the SabPost app (Windows + Android, from this site) ---------- */
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+  window.addEventListener("appinstalled", () => { installEvt = null; });
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-install]");
+    if (!b) return;
+    if (installEvt) {
+      installEvt.prompt();
+      const r = await installEvt.userChoice.catch(() => null);
+      installEvt = null;
+      if (r && r.outcome === "accepted") return;
+    }
+    const ua = navigator.userAgent;
+    const android = /Android/i.test(ua), ios = /iPhone|iPad/i.test(ua);
+    const chromium = /Chrome|Edg\//.test(ua) && !/OPR|SamsungBrowser/.test(ua);
+    const standalone = matchMedia("(display-mode: standalone)").matches;
+    let steps;
+    if (standalone) steps = "<p>SabPost is already installed and open.</p>";
+    else if (android) steps = '<p>Chrome did not show the install box. Do it from the menu:</p><ol class="dlg__steps"><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li><li>Open SabPost from your home screen. It also shows up when you tap <b>Share</b> on a video.</li></ol>';
+    else if (ios) steps = '<p>On iPhone, use Safari:</p><ol class="dlg__steps"><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>.</li></ol>';
+    else if (chromium) steps = '<p>If it is already installed, open it from the Start menu. Otherwise:</p><ol class="dlg__steps"><li>Click the <b>install icon</b> at the right end of the address bar, or open the <b>⋮</b> menu.</li><li>Choose <b>Install SabPost</b> (in Chrome it can be under <b>Cast, save and share</b>; in Edge under <b>Apps</b>).</li><li>SabPost opens in its own window and gets a Start menu icon.</li></ol>';
+    else steps = '<p>Installing works in <b>Google Chrome</b> or <b>Microsoft Edge</b>. Open this page in one of them and click Install again. You can also use SabPost right here in your browser.</p>';
+    if (!dlg) return;
+    $("#dl-t").textContent = standalone ? "Already installed" : "Install SabPost";
+    $("#dl-i").innerHTML = b.querySelector("svg") ? b.querySelector("svg").outerHTML : "";
+    const p = $("#dl-p");
+    if (!p.dataset.soon) p.dataset.soon = p.innerHTML;
+    p.innerHTML = steps;
+    const link = $("#dl-go");
+    link.href = "app.html"; link.firstChild.textContent = "Open SabPost in browser ";
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  });
 
   /* Year */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
