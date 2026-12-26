@@ -222,7 +222,7 @@
     };
     cap.addEventListener("input", update); update();
     const btn = $("[data-go-post]", demo);
-    btn.addEventListener("click", () => runPost(demo, btn, k => k === "yt" && vis.value !== "Public" ? "Ready · " + vis.value : "Ready ✓"));
+    btn.addEventListener("click", () => runPost(demo, btn, k => vis && k === "yt" && vis.value !== "Public" ? "Ready · " + vis.value : "Ready ✓"));
     $("[data-reset]", demo).addEventListener("click", () => {
       $$("[data-row]", demo).forEach(r => { r.classList.remove("done", "off"); $(".t i", r).style.width = "0"; $(".s", r).textContent = "Ready"; });
       $$("[data-pf]", demo).forEach(x => x.setAttribute("aria-pressed", "true"));
@@ -305,32 +305,6 @@
     go(0);
   });
 
-  /* ---------- App finder quiz ---------- */
-  const quiz = $("[data-quiz]");
-  if (quiz) {
-    const qs = $$(".quiz__q", quiz), res = $(".quiz__r", quiz), bar = $(".quiz__bar i", quiz);
-    const R = {
-      win: ["Windows app", "You'll get the full studio: big files, every platform setting, scheduling and history. Add the Chrome extension later if you make videos in the browser.", "windows.html"],
-      and: ["Android app", "Shoot, edit and post from one phone. Share straight from your gallery or editor, and send WhatsApp Status in one tap.", "android.html"],
-      ext: ["Chrome extension + Windows app", "The extension grabs videos from browser tools in one click, and the Windows app on the same PC posts them.", "chrome.html"],
-    };
-    let step = 0, score = {};
-    const show = () => {
-      qs.forEach((q, k) => q.hidden = k !== step);
-      res.hidden = step < qs.length;
-      bar.style.width = (step / qs.length * 100) + "%";
-      if (step >= qs.length) {
-        const best = Object.keys(score).sort((a, b) => score[b] - score[a])[0] || "win";
-        $("#q-name").textContent = R[best][0];
-        $("#q-why").textContent = R[best][1];
-        const ql = $("#q-link"); if (ql) ql.href = R[best][2];
-      }
-    };
-    $$(".opt", quiz).forEach(o => o.addEventListener("click", () => { score[o.dataset.a] = (score[o.dataset.a] || 0) + 1; step++; show(); }));
-    $("[data-restart]", quiz).addEventListener("click", () => { step = 0; score = {}; show(); });
-    show();
-  }
-
   /* ---------- FAQ search ---------- */
   const fq = $("#faq-q");
   if (fq) {
@@ -344,31 +318,17 @@
     });
   }
 
-  /* ---------- Download buttons (apps not released yet) ---------- */
+  /* ---------- Chrome extension download: the zip downloads, this box shows the install steps ---------- */
   const dlg = $("#dl-dlg");
   if (dlg) {
-    const D = {
-      win: ["SabPost for Windows", "windows.html", "See what it can do"],
-      and: ["SabPost for Android", "android.html", "See what it can do"],
-      ext: ["SabPost for Chrome", "chrome.html", "See what it can do"],
-    };
     const here = location.pathname.split("/").pop() || "index.html";
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-dl]");
       if (!b) return;
-      const [t, page, go] = D[b.dataset.dl] || D.win;
-      const p = $("#dl-p");
-      if (!p.dataset.soon) p.dataset.soon = p.innerHTML;
-      if (b.dataset.dl === "ext") {
-        p.innerHTML = '<p><b>Your download has started.</b> Now add it to Chrome:</p><ol class="dlg__steps"><li>Open the zip file and click <b>Extract all</b>.</li><li>In a new tab, go to <b>chrome://extensions</b> and turn on <b>Developer mode</b> (top right).</li><li>Click <b>Load unpacked</b> and pick the <b>sabpost-chrome-extension</b> folder.</li><li>Pin SabPost from the puzzle icon, open a page with your video, and click it.</li></ol>';
-      } else {
-        p.innerHTML = p.dataset.soon;
-      }
-      $("#dl-t").textContent = b.dataset.dl === "ext" ? "Almost there" : t;
       $("#dl-i").innerHTML = b.querySelector("svg") ? b.querySelector("svg").outerHTML : "";
       const link = $("#dl-go");
-      if (page === here) { link.href = "#how"; link.firstChild.textContent = "How to start "; }
-      else { link.href = page; link.firstChild.textContent = go + " "; }
+      if (here === "chrome.html") { link.href = "#how"; link.firstChild.textContent = "See the install steps "; }
+      else { link.href = "chrome.html#how"; link.firstChild.textContent = "Install steps with pictures "; }
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });
     dlg.addEventListener("click", e => {
@@ -376,40 +336,9 @@
     });
   }
 
-  /* ---------- Install the SabPost app (Windows + Android, from this site) ---------- */
-  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  let installEvt = null;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
-  window.addEventListener("appinstalled", () => { installEvt = null; });
-  document.addEventListener("click", async e => {
-    const b = e.target.closest("[data-install]");
-    if (!b) return;
-    if (installEvt) {
-      installEvt.prompt();
-      const r = await installEvt.userChoice.catch(() => null);
-      installEvt = null;
-      if (r && r.outcome === "accepted") return;
-    }
-    const ua = navigator.userAgent;
-    const android = /Android/i.test(ua), ios = /iPhone|iPad/i.test(ua);
-    const chromium = /Chrome|Edg\//.test(ua) && !/OPR|SamsungBrowser/.test(ua);
-    const standalone = matchMedia("(display-mode: standalone)").matches;
-    let steps;
-    if (standalone) steps = "<p>SabPost is already installed and open.</p>";
-    else if (android) steps = '<p>Chrome did not show the install box. Do it from the menu:</p><ol class="dlg__steps"><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li><li>Open SabPost from your home screen. It also shows up when you tap <b>Share</b> on a video.</li></ol>';
-    else if (ios) steps = '<p>On iPhone, use Safari:</p><ol class="dlg__steps"><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>.</li></ol>';
-    else if (chromium) steps = '<p>If it is already installed, open it from the Start menu. Otherwise:</p><ol class="dlg__steps"><li>Click the <b>install icon</b> at the right end of the address bar, or open the <b>⋮</b> menu.</li><li>Choose <b>Install SabPost</b> (in Chrome it can be under <b>Cast, save and share</b>; in Edge under <b>Apps</b>).</li><li>SabPost opens in its own window and gets a Start menu icon.</li></ol>';
-    else steps = '<p>Installing works in <b>Google Chrome</b> or <b>Microsoft Edge</b>. Open this page in one of them and click Install again. You can also use SabPost right here in your browser.</p>';
-    if (!dlg) return;
-    $("#dl-t").textContent = standalone ? "Already installed" : "Install SabPost";
-    $("#dl-i").innerHTML = b.querySelector("svg") ? b.querySelector("svg").outerHTML : "";
-    const p = $("#dl-p");
-    if (!p.dataset.soon) p.dataset.soon = p.innerHTML;
-    p.innerHTML = steps;
-    const link = $("#dl-go");
-    link.href = "app.html"; link.firstChild.textContent = "Open SabPost in browser ";
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-  });
+  /* The old installable web app was removed: clear its service worker and cache from visitors' browsers. */
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.filter(k => k.indexOf("sabpost-app") === 0).forEach(k => caches.delete(k))).catch(() => {});
 
   /* Year */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());

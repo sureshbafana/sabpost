@@ -1,13 +1,13 @@
 # SabPost – Upload once, post everywhere
 
-**Ek upload, sab jagah.** Pick one video, write one caption, and SabPost gets the right title and caption ready for YouTube, Instagram, Facebook, WhatsApp, LinkedIn and X. Free.
+**Ek upload, sab jagah.** SabPost is a free Chrome extension. Pick one video and write the caption once: SabPost opens YouTube, Instagram and Facebook, adds the video and fills the title and caption on each. You check it and click Publish.
 
 Website: https://sureshbafana.github.io/sabpost/
 
-- **Windows app (free)** – install from https://sureshbafana.github.io/sabpost/windows.html in Chrome or Edge
-- **Android app (free)** – install from https://sureshbafana.github.io/sabpost/android.html in Chrome, then share videos into SabPost from Gallery
-- **Chrome extension (free, available now)** – pick a video on any page, write one caption, and get the right title and caption on YouTube, Instagram and Facebook. Download: https://sureshbafana.github.io/sabpost/sabpost-chrome-extension.zip
+- **Download:** https://sureshbafana.github.io/sabpost/sabpost-chrome-extension.zip
+- **Install steps:** https://sureshbafana.github.io/sabpost/chrome.html#how
+- Works in Google Chrome and Microsoft Edge on a computer
+- No API, no keys, no passwords: it uses the accounts already logged in to your Chrome
+- SabPost never clicks Publish for you
 
-Ready text for YouTube, Instagram, Facebook, WhatsApp, LinkedIn and X. On Android, share the video to any app.
-
-Not affiliated with YouTube, Instagram, Facebook, WhatsApp or any other platform named here.
+Not affiliated with YouTube, Instagram or Facebook.
